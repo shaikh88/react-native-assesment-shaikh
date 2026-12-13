@@ -80,6 +80,27 @@ location. Once fetched, the profile image replaces the generic header icon. The
 request uses Redux and shows loading, error, and retry states. No login or
 registration flow is included; the API character represents the assumed logged-in user.
 
+### Step 5: Unit and functional tests
+
+The project uses Jest with the Expo preset and React Native Testing Library. Run
+the tests with:
+
+```sh
+npm test
+npm run test:watch
+```
+
+Unit tests cover product-catalog and account-response validation, including
+invalid or incomplete API data, plus cart quantity, variant separation, and
+removal behavior. Functional tests render the app with its real Redux reducers
+and cover product selection and cart updates, catalog retry behavior, and
+account loading/retry with the fetched profile image shown in the header.
+
+Network responses are mocked using local fixtures, so tests do not depend on
+the public catalog host or the Rick and Morty API. The suite is an automated
+baseline for core flows; it does not replace manual checks on iOS, Android, and
+web or device-level end-to-end testing.
+
 ## Requirements
 
 - Node.js 22.13 or newer (required by the installed Expo / React Native SDK)
@@ -129,8 +150,9 @@ src/
   components/   Header avatars, logo, navigation, image, selectors, and actions
   constants/    Product, account, and category types
   navigation/   Typed React Navigation native stack
-  screens/      Listings, details, cart, account, and their views
-  store/        Redux Toolkit store, remote API slices, selectors, and typed hooks
+  screens/      Listings, details, cart, account, views, and functional tests
+  store/        Redux Toolkit store, remote API slices, selectors, hooks, and unit tests
+  test/         Deterministic API fixtures and fetch helpers
 ```
 
 Expo app icons and splash assets remain in the root `assets/` directory and are
