@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { TigerShirtArtwork } from '../assets/TigerShirtArtwork';
-import { PRODUCT_COLOR_BY_ID, type Product } from '../constants/productCatalog';
+import { ProductArtworkImage } from './ProductArtworkImage';
+import { getProductColor, type Product } from '../constants/productCatalog';
 
 type ProductListingCardProps = {
   product: Product;
@@ -8,7 +8,7 @@ type ProductListingCardProps = {
 };
 
 export function ProductListingCard({ product, onPress }: ProductListingCardProps) {
-  const color = PRODUCT_COLOR_BY_ID[product.colorId];
+  const color = getProductColor(product.colorId);
 
   return (
     <Pressable
@@ -18,7 +18,12 @@ export function ProductListingCard({ product, onPress }: ProductListingCardProps
       style={styles.card}
     >
       <View style={styles.image}>
-        <TigerShirtArtwork color={color.value} height={88} width={84} />
+        <ProductArtworkImage
+          color={color.value}
+          height={88}
+          imageId={product.imageId}
+          width={84}
+        />
       </View>
       <View style={styles.details}>
         <Text style={styles.title}>

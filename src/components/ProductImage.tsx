@@ -1,7 +1,8 @@
 import { Modal, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
-import { TigerShirtArtwork } from '../assets/TigerShirtArtwork';
+import { ProductArtworkImage } from './ProductArtworkImage';
 
 type ProductImageProps = {
+  imageId: string;
   color: string;
   productName: string;
   width: number;
@@ -12,6 +13,7 @@ type ProductImageProps = {
 };
 
 export function ProductImage({
+  imageId,
   color,
   productName,
   width,
@@ -23,7 +25,12 @@ export function ProductImage({
   return (
     <>
       <View style={[styles.frame, { width, height }]}>
-        <TigerShirtArtwork color={color} height={height * 0.94} width={width * 0.94} />
+        <ProductArtworkImage
+          color={color}
+          height={height * 0.94}
+          imageId={imageId}
+          width={width * 0.94}
+        />
         <Pressable
           accessibilityLabel="View product image full screen"
           accessibilityRole="button"
@@ -44,7 +51,12 @@ export function ProductImage({
             <Text style={styles.closeIcon}>×</Text>
           </Pressable>
           <View style={[styles.frame, { width, height }]}>
-            <TigerShirtArtwork color={color} height={height * 0.94} width={width * 0.94} />
+            <ProductArtworkImage
+              color={color}
+              height={height * 0.94}
+              imageId={imageId}
+              width={width * 0.94}
+            />
           </View>
           <Text accessibilityRole="header" style={styles.modalTitle}>
             {productName}

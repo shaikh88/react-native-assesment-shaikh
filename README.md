@@ -19,10 +19,30 @@ products. The artwork can be opened in a full-screen view. Sizes and colors
 update the selected product, selecting a recommendation updates the detail page,
 and add-to-bag is enabled after a size is chosen.
 
-Product details are local placeholders for Step 1. Step 3 will replace them
-with data loaded from the remote product API. Search displays an empty state
-when there are no matching recommendations. Loading and network-error states
-will be relevant once remote fetching is introduced.
+The product catalog currently comes from the root `product-list.json` through
+Redux (Step 2). Step 3 will replace this local source with data from the remote
+product API. Search displays an empty state when there are no matching
+recommendations. Loading and network-error states will be relevant once remote
+fetching is introduced.
+
+### Step 2: Redux state management
+
+The app uses Redux Toolkit and React Redux. `product-list.json` contains the
+local product catalog, including artwork references, prices, color options,
+sizes, and descriptions. The products slice imports this JSON into the Redux
+store; the listings page, product details, and recommendations select products
+from the store.
+
+The cart slice stores product, selected color, size, and quantity. Adding the
+same variant increments its quantity. A bag icon with the total item count is
+available from the listings, details, and cart screens. The cart screen shows
+the selected variants, quantities, line prices, and total; each cart line can
+be removed.
+
+Catalog and cart data are held in memory and reset when the app restarts. Search
+text, selected size/color, and image expansion remain local screen state.
+Navigation state remains in React Navigation. Step 3 can replace the JSON
+catalog initializer with API data while keeping the Redux selectors and screens.
 
 ## Requirements
 
@@ -68,12 +88,14 @@ iOS simulator additionally requires the corresponding local SDK and simulator.
 
 ```text
 App.tsx
+product-list.json
 src/
   assets/       Local product artwork
   components/   Logo, navigation, image, title, description, selectors, and actions
   constants/    Local product and option placeholders
   navigation/   Typed React Navigation native stack
-  screens/      Product listings and product detail screens and presentation
+  screens/      Product listings, product details, cart, and their views
+  store/        Redux Toolkit store, product/cart slices, selectors, and typed hooks
 ```
 
 Expo app icons and splash assets remain in the root `assets/` directory and are

@@ -1,0 +1,79 @@
+{
+  "products": [
+    {
+      "id": "tiger-medium-red",
+      "title": "Tiger Medium",
+      "price": 250,
+      "imageId": "tiger-shirt",
+      "colorId": "red",
+      "availableSizes": ["S", "M", "L", "XL"],
+      "availableColors": ["black", "sage", "white", "teal"],
+      "description": [
+        "Opt for a bold look with this T-shirt. With its iconic Tiger print on the chest, it is sure to turn heads. Pair it with jogging trousers and sneakers for a casual sportswear look.",
+        "Short-sleeved T-shirt.",
+        "Round neck.",
+        "Tiger graphic on the chest."
+      ]
+    },
+    {
+      "id": "tiger-medium-teal",
+      "title": "Tiger Medium",
+      "price": 250,
+      "imageId": "tiger-shirt",
+      "colorId": "teal",
+      "availableSizes": ["S", "M", "L", "XL"],
+      "availableColors": ["black", "sage", "white", "teal"],
+      "description": [
+        "Opt for a bold look with this T-shirt. With its iconic Tiger print on the chest, it is sure to turn heads. Pair it with jogging trousers and sneakers for a casual sportswear look.",
+        "Short-sleeved T-shirt.",
+        "Round neck.",
+        "Tiger graphic on the chest."
+      ]
+    },
+    {
+      "id": "tiger-medium-sage",
+      "title": "Tiger Medium",
+      "price": 250,
+      "imageId": "tiger-shirt",
+      "colorId": "sage",
+      "availableSizes": ["S", "M", "L", "XL"],
+      "availableColors": ["black", "sage", "white", "teal"],
+      "description": [
+        "Opt for a bold look with this T-shirt. With its iconic Tiger print on the chest, it is sure to turn heads. Pair it with jogging trousers and sneakers for a casual sportswear look.",
+        "Short-sleeved T-shirt.",
+        "Round neck.",
+        "Tiger graphic on the chest."
+      ]
+    },
+    {
+      "id": "tiger-medium-black",
+      "title": "Tiger Medium",
+      "price": 250,
+      "imageId": "tiger-shirt",
+      "colorId": "black",
+      "availableSizes": ["S", "M", "L", "XL"],
+      "availableColors": ["black", "sage", "white", "teal"],
+      "description": [
+        "Opt for a bold look with this T-shirt. With its iconic Tiger print on the chest, it is sure to turn heads. Pair it with jogging trousers and sneakers for a casual sportswear look.",
+        "Short-sleeved T-shirt.",
+        "Round neck.",
+        "Tiger graphic on the chest."
+      ]
+    },
+    {
+      "id": "tiger-medium-white",
+      "title": "Tiger Medium",
+      "price": 250,
+      "imageId": "tiger-shirt",
+      "colorId": "white",
+      "availableSizes": ["S", "M", "L", "XL"],
+      "availableColors": ["black", "sage", "white", "teal"],
+      "description": [
+        "Opt for a bold look with this T-shirt. With its iconic Tiger print on the chest, it is sure to turn heads. Pair it with jogging trousers and sneakers for a casual sportswear look.",
+        "Short-sleeved T-shirt.",
+        "Round neck.",
+        "Tiger graphic on the chest."
+      ]
+    }
+  ]
+}
