@@ -1,31 +1,29 @@
 export const PRODUCT_CATEGORIES = ['MEN', 'WOMEN', 'KIDS', 'FTW', 'ACCESSORIES'] as const;
 
-export const PRODUCT_COLORS = [
-  { id: 'black', label: 'Black', value: '#252525' },
-  { id: 'sage', label: 'Sage', value: '#b9cbcb' },
-  { id: 'white', label: 'White', value: '#ffffff' },
-  { id: 'teal', label: 'Teal', value: '#00504c' },
-  { id: 'red', label: 'Red', value: '#d51e32' },
-] as const;
-
-export type ProductColorId = (typeof PRODUCT_COLORS)[number]['id'];
-export type ProductColor = (typeof PRODUCT_COLORS)[number];
+export type ProductColorId = string;
+export type ProductColor = {
+  id: ProductColorId;
+  label: string;
+  value: string;
+};
 export type ProductSize = string;
+export type ProductCatalogStatus = 'idle' | 'loading' | 'succeeded' | 'failed';
 export type Product = {
   id: string;
+  styleId: string;
   title: string;
   price: number;
-  imageId: string;
+  imageUrl: string;
   colorId: string;
   availableSizes: string[];
-  availableColors: string[];
+  availableColors: ProductColor[];
   description: string[];
 };
 
-export function getProductColor(id: string): ProductColor {
-  const color = PRODUCT_COLORS.find((item) => item.id === id);
+export function getProductColor(product: Product, id: string): ProductColor {
+  const color = product.availableColors.find((item) => item.id === id);
   if (!color) {
-    throw new Error(`Product color not found: ${id}`);
+    throw new Error(`Product color not found for ${product.id}: ${id}`);
   }
   return color;
 }

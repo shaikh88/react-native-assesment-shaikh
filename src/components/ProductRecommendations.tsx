@@ -28,7 +28,7 @@ export function ProductRecommendations({
           showsHorizontalScrollIndicator={false}
         >
           {products.map((product) => {
-            const color = getProductColor(product.colorId);
+            const color = getProductColor(product, product.colorId);
             const selected = selectedProductId === product.id;
             return (
               <Pressable
@@ -39,9 +39,9 @@ export function ProductRecommendations({
                 style={[styles.card, selected && styles.selectedCard]}
               >
                 <ProductArtworkImage
-                  color={color.value}
+                  accessibilityLabel={`${product.title} ${color.label}`}
                   height={65}
-                  imageId={product.imageId}
+                  imageUrl={product.imageUrl}
                   width={62}
                 />
               </Pressable>

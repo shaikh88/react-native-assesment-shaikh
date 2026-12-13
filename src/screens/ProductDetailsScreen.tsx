@@ -28,27 +28,27 @@ export function ProductDetailsScreen({ navigation, route }: ProductDetailsScreen
   const [selectedCategory, setSelectedCategory] = useState<string>(PRODUCT_CATEGORIES[0]);
   const [selectedProduct, setSelectedProduct] = useState<Product>(initialProduct);
   const [selectedColorId, setSelectedColorId] = useState<ProductColorId>(
-    getProductColor(initialProduct.colorId).id,
+    getProductColor(initialProduct, initialProduct.colorId).id,
   );
   const [selectedSize, setSelectedSize] = useState<ProductSize | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [isAddedToBag, setIsAddedToBag] = useState(false);
   const [isImageExpanded, setIsImageExpanded] = useState(false);
 
-  const selectedColor = getProductColor(selectedColorId);
-  const availableColors = selectedProduct.availableColors.map(getProductColor);
+  const selectedColor = getProductColor(selectedProduct, selectedColorId);
+  const availableColors = selectedProduct.availableColors;
   const recommendations = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     return products.filter((product) => {
       if (product.id === selectedProduct.id) return false;
-      const colorLabel = getProductColor(product.colorId).label;
+      const colorLabel = getProductColor(product, product.colorId).label;
       return `${product.title} ${product.id} ${colorLabel}`.toLowerCase().includes(query);
     });
   }, [products, searchQuery, selectedProduct.id]);
 
   const selectProduct = (product: Product) => {
     setSelectedProduct(product);
-    setSelectedColorId(getProductColor(product.colorId).id);
+    setSelectedColorId(getProductColor(product, product.colorId).id);
     setSelectedSize(null);
     setIsAddedToBag(false);
   };
@@ -59,6 +59,14 @@ export function ProductDetailsScreen({ navigation, route }: ProductDetailsScreen
   };
 
   const selectColor = (colorId: ProductColorId) => {
+    const variant = products.find(
+      (product) =>
+        product.styleId === selectedProduct.styleId && product.colorId === colorId,
+    );
+    if (!variant) {
+      throw new Error(`Product color variant not found: ${selectedProduct.styleId}/${colorId}`);
+    }
+    setSelectedProduct(variant);
     setSelectedColorId(colorId);
     setIsAddedToBag(false);
   };

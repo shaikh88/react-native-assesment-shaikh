@@ -1,21 +1,31 @@
-import { TigerShirtArtwork } from '../assets/TigerShirtArtwork';
+import { Image, StyleSheet } from 'react-native';
 
 type ProductArtworkImageProps = {
-  imageId: string;
-  color: string;
+  accessibilityLabel: string;
+  imageUrl: string;
   width: number;
   height: number;
 };
 
 export function ProductArtworkImage({
-  imageId,
-  color,
+  accessibilityLabel,
+  imageUrl,
   width,
   height,
 }: ProductArtworkImageProps) {
-  if (imageId !== 'tiger-shirt') {
-    throw new Error(`Product artwork not found: ${imageId}`);
-  }
-
-  return <TigerShirtArtwork color={color} height={height} width={width} />;
+  return (
+    <Image
+      accessibilityLabel={accessibilityLabel}
+      accessible
+      resizeMode="contain"
+      source={{ uri: imageUrl }}
+      style={[styles.image, { height, width }]}
+    />
+  );
 }
+
+const styles = StyleSheet.create({
+  image: {
+    backgroundColor: 'transparent',
+  },
+});

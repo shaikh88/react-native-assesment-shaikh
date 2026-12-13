@@ -97,10 +97,9 @@ export function ProductDetailsView({
           </View>
 
           <ProductImage
-            color={selectedColor.value}
             expanded={isImageExpanded}
             height={imageHeight}
-            imageId={selectedProduct.imageId}
+            imageUrl={selectedProduct.imageUrl}
             onClose={onCloseImage}
             onExpand={onExpandImage}
             productName={`${selectedProduct.title} ${selectedColor.label}`}
