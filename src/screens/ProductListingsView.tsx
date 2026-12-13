@@ -1,20 +1,34 @@
 import { StatusBar } from 'expo-status-bar';
-import { SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { ProductListingCard } from '../components/ProductListingCard';
 import { StoreHeader } from '../components/StoreHeader';
-import type { Product } from '../constants/productCatalog';
+import type { Product, ProductCatalogStatus } from '../constants/productCatalog';
 
 type ProductListingsViewProps = {
   cartCount: number;
+  error: string | null;
   onOpenCart: () => void;
+  onRetry: () => void;
   products: readonly Product[];
+  status: ProductCatalogStatus;
   onSelectProduct: (product: Product) => void;
 };
 
 export function ProductListingsView({
   cartCount,
+  error,
   onOpenCart,
+  onRetry,
   products,
+  status,
   onSelectProduct,
 }: ProductListingsViewProps) {
   return (
@@ -28,13 +42,33 @@ export function ProductListingsView({
           </Text>
         </View>
         <View style={styles.list}>
-          {products.map((product) => (
-            <ProductListingCard
-              key={product.id}
-              onPress={onSelectProduct}
-              product={product}
-            />
-          ))}
+          {status === 'failed' ? (
+            <View style={styles.message}>
+              <Text accessibilityRole="alert" style={styles.messageText}>
+                {error ?? 'Unable to load the product catalog.'}
+              </Text>
+              <Pressable
+                accessibilityRole="button"
+                onPress={onRetry}
+                style={styles.retryButton}
+              >
+                <Text style={styles.retryLabel}>TRY AGAIN</Text>
+              </Pressable>
+            </View>
+          ) : status === 'succeeded' ? (
+            products.map((product) => (
+              <ProductListingCard
+                key={product.id}
+                onPress={onSelectProduct}
+                product={product}
+              />
+            ))
+          ) : (
+            <View accessibilityRole="progressbar" style={styles.message}>
+              <ActivityIndicator color="#444444" />
+              <Text style={styles.messageText}>Loading products...</Text>
+            </View>
+          )}
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -64,5 +98,27 @@ const styles = StyleSheet.create({
   list: {
     borderTopColor: '#eeeeee',
     borderTopWidth: 1,
+  },
+  message: {
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 24,
+    paddingVertical: 36,
+  },
+  messageText: {
+    color: '#777777',
+    fontSize: 14,
+    textAlign: 'center',
+  },
+  retryButton: {
+    minHeight: 40,
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+  },
+  retryLabel: {
+    color: '#333333',
+    fontSize: 12,
+    fontWeight: '700',
+    textDecorationLine: 'underline',
   },
 });

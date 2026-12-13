@@ -24,7 +24,7 @@ export function CartScreen({ navigation }: CartScreenProps) {
     return {
       item,
       product,
-      color: getProductColor(item.colorId),
+      color: getProductColor(product, item.colorId),
     };
   });
   const total = lines.reduce(

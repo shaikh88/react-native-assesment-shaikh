@@ -2,8 +2,7 @@ import { Modal, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-na
 import { ProductArtworkImage } from './ProductArtworkImage';
 
 type ProductImageProps = {
-  imageId: string;
-  color: string;
+  imageUrl: string;
   productName: string;
   width: number;
   height: number;
@@ -13,8 +12,7 @@ type ProductImageProps = {
 };
 
 export function ProductImage({
-  imageId,
-  color,
+  imageUrl,
   productName,
   width,
   height,
@@ -26,9 +24,9 @@ export function ProductImage({
     <>
       <View style={[styles.frame, { width, height }]}>
         <ProductArtworkImage
-          color={color}
+          accessibilityLabel={productName}
           height={height * 0.94}
-          imageId={imageId}
+          imageUrl={imageUrl}
           width={width * 0.94}
         />
         <Pressable
@@ -52,9 +50,9 @@ export function ProductImage({
           </Pressable>
           <View style={[styles.frame, { width, height }]}>
             <ProductArtworkImage
-              color={color}
+              accessibilityLabel={productName}
               height={height * 0.94}
-              imageId={imageId}
+              imageUrl={imageUrl}
               width={width * 0.94}
             />
           </View>

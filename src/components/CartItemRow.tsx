@@ -21,9 +21,9 @@ export function CartItemRow({ line, onRemove }: CartItemRowProps) {
     <View style={styles.row}>
       <View style={styles.image}>
         <ProductArtworkImage
-          color={color.value}
+          accessibilityLabel={`${product.title} ${color.label}`}
           height={84}
-          imageId={product.imageId}
+          imageUrl={product.imageUrl}
           width={80}
         />
       </View>

@@ -8,7 +8,7 @@ type ProductListingCardProps = {
 };
 
 export function ProductListingCard({ product, onPress }: ProductListingCardProps) {
-  const color = getProductColor(product.colorId);
+  const color = getProductColor(product, product.colorId);
 
   return (
     <Pressable
@@ -19,9 +19,9 @@ export function ProductListingCard({ product, onPress }: ProductListingCardProps
     >
       <View style={styles.image}>
         <ProductArtworkImage
-          color={color.value}
+          accessibilityLabel={`${product.title} ${color.label}`}
           height={88}
-          imageId={product.imageId}
+          imageUrl={product.imageUrl}
           width={84}
         />
       </View>
