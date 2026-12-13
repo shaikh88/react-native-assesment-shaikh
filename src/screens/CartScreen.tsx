@@ -1,7 +1,12 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { removeItem } from '../store/cartSlice';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { selectCartCount, selectCartItems, selectProducts } from '../store/selectors';
+import {
+  selectAccountProfile,
+  selectCartCount,
+  selectCartItems,
+  selectProducts,
+} from '../store/selectors';
 import { getProductColor } from '../constants/productCatalog';
 import type { RootStackParamList } from '../navigation/RootStackParamList';
 import type { CartLine } from '../components/CartItemRow';
@@ -12,6 +17,7 @@ type CartScreenProps = NativeStackScreenProps<RootStackParamList, 'Cart'>;
 export function CartScreen({ navigation }: CartScreenProps) {
   const cartItems = useAppSelector(selectCartItems);
   const cartCount = useAppSelector(selectCartCount);
+  const accountAvatarUrl = useAppSelector(selectAccountProfile)?.imageUrl ?? null;
   const products = useAppSelector(selectProducts);
   const dispatch = useAppDispatch();
 
@@ -34,8 +40,10 @@ export function CartScreen({ navigation }: CartScreenProps) {
 
   return (
     <CartView
+      accountAvatarUrl={accountAvatarUrl}
       cartCount={cartCount}
       lines={lines}
+      onOpenAccount={() => navigation.navigate('MyAccount')}
       onContinueShopping={() => navigation.navigate('ProductListings')}
       onRemoveItem={(item) =>
         dispatch(

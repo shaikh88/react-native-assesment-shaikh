@@ -1,5 +1,11 @@
 import type { Product } from '../constants/productCatalog';
+import type { AccountProfile } from '../constants/accountProfile';
 import type { RootState } from './store';
+
+export const selectAccountProfile = (state: RootState): AccountProfile | null =>
+  state.account.profile;
+export const selectAccountStatus = (state: RootState) => state.account.status;
+export const selectAccountError = (state: RootState) => state.account.error;
 
 export const selectProducts = (state: RootState): Product[] => state.products.items;
 export const selectProductsStatus = (state: RootState) => state.products.status;

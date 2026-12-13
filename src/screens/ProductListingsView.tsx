@@ -13,8 +13,10 @@ import { StoreHeader } from '../components/StoreHeader';
 import type { Product, ProductCatalogStatus } from '../constants/productCatalog';
 
 type ProductListingsViewProps = {
+  accountAvatarUrl: string | null;
   cartCount: number;
   error: string | null;
+  onOpenAccount: () => void;
   onOpenCart: () => void;
   onRetry: () => void;
   products: readonly Product[];
@@ -23,8 +25,10 @@ type ProductListingsViewProps = {
 };
 
 export function ProductListingsView({
+  accountAvatarUrl,
   cartCount,
   error,
+  onOpenAccount,
   onOpenCart,
   onRetry,
   products,
@@ -36,7 +40,12 @@ export function ProductListingsView({
       <StatusBar style="dark" />
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
-          <StoreHeader cartCount={cartCount} onOpenCart={onOpenCart} />
+          <StoreHeader
+            accountAvatarUrl={accountAvatarUrl}
+            cartCount={cartCount}
+            onOpenAccount={onOpenAccount}
+            onOpenCart={onOpenCart}
+          />
           <Text accessibilityRole="header" style={styles.heading}>
             PRODUCTS
           </Text>

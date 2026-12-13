@@ -57,10 +57,11 @@ extension from the copied filename). On Windows PowerShell:
 Copy-Item .env.example .env
 ```
 
-The file contains `EXPO_PUBLIC_PRODUCT_CATALOG_URL`. It is a public endpoint,
-not a secret; no API keys or credentials are required. Expo bundles variables
-prefixed with `EXPO_PUBLIC_` into the client app, so do not put private secrets
-in this file. Restart the Expo server after changing environment values.
+The file contains `EXPO_PUBLIC_PRODUCT_CATALOG_URL` and
+`EXPO_PUBLIC_ACCOUNT_API_URL`. Both point to public APIs; no API keys or
+credentials are required. Expo bundles variables prefixed with `EXPO_PUBLIC_`
+into the client app, so do not put private secrets in this file. Restart the
+Expo server after changing environment values.
 
 The products Redux slice tracks idle, loading, succeeded, and failed states.
 The listings screen displays a loading indicator, surfaces request/validation
@@ -68,6 +69,16 @@ errors, and provides a retry action. Product details, recommendations, and cart
 images use the fetched Redux catalog. This public static host is suitable for
 the small assessment dataset; it is not intended as a production API with an
 availability guarantee.
+
+### Step 4: My Account
+
+The shared store header has an account avatar beside the cart button. It shows a
+generic icon until the profile image is fetched. Selecting it opens the My
+Account screen, which fetches character 2 from the Rick and Morty API and
+displays the profile image, name, status, species, gender, origin, and current
+location. Once fetched, the profile image replaces the generic header icon. The
+request uses Redux and shows loading, error, and retry states. No login or
+registration flow is included; the API character represents the assumed logged-in user.
 
 ## Requirements
 
@@ -115,12 +126,11 @@ iOS simulator additionally requires the corresponding local SDK and simulator.
 App.tsx
 product-list.json
 src/
-  components/   Logo, navigation, image, title, description, selectors, and actions
-  constants/    Product types and category labels
+  components/   Header avatars, logo, navigation, image, selectors, and actions
+  constants/    Product, account, and category types
   navigation/   Typed React Navigation native stack
-  screens/      Product listings, product details, cart, and their views
-  store/        Redux Toolkit store, remote catalog loader, cart slice, selectors,
-                and typed hooks
+  screens/      Listings, details, cart, account, and their views
+  store/        Redux Toolkit store, remote API slices, selectors, and typed hooks
 ```
 
 Expo app icons and splash assets remain in the root `assets/` directory and are
