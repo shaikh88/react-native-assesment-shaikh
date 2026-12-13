@@ -5,18 +5,19 @@ Developer Test, built with Expo and TypeScript.
 
 ## Assessment progress
 
-### Step 1: Product detail screen
+### Step 1: Product listings and detail screens
 
-Implemented from the product screenshot provided for the assessment. The
-repository's `layout/` directory was empty, so the supplied screenshot is the
-visual reference.
+Implemented from the product image provided in the assessment's `layout/`
+directory.
 
-The screen includes the store logo and category navigation, product search,
-product artwork, title and AED price, size and color options, add-to-bag action,
-product description, and recommended products. The artwork can be opened in a
-full-screen view. Sizes and colors update the selected product, selecting a
-recommended item updates the detail screen, and add-to-bag is enabled after a
-size is chosen.
+The product listings page shows local product options. Selecting a product
+opens its detail page using React Navigation; the back button and Android
+hardware back return to the listings. The detail page includes the store logo
+and category navigation, product search, product artwork, title and AED price,
+size and color options, add-to-bag action, product description, and recommended
+products. The artwork can be opened in a full-screen view. Sizes and colors
+update the selected product, selecting a recommendation updates the detail page,
+and add-to-bag is enabled after a size is chosen.
 
 Product details are local placeholders for Step 1. Step 3 will replace them
 with data loaded from the remote product API. Search displays an empty state
@@ -69,9 +70,10 @@ iOS simulator additionally requires the corresponding local SDK and simulator.
 App.tsx
 src/
   assets/       Local product artwork
-  components/   Reusable navigation, search, selectors, and product UI
+  components/   Logo, navigation, image, title, description, selectors, and actions
   constants/    Local product and option placeholders
-  screens/      Product detail screen
+  navigation/   Typed React Navigation native stack
+  screens/      Product listings and product detail screens and presentation
 ```
 
 Expo app icons and splash assets remain in the root `assets/` directory and are

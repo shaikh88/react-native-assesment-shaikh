@@ -1,3 +1,5 @@
-import { ProductDetailsScreen } from './src/screens/ProductDetailsScreen';
+import { RootNavigator } from './src/navigation/RootNavigator';
 
-export default ProductDetailsScreen;
+export default function App() {
+  return <RootNavigator />;
+}

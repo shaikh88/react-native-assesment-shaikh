@@ -1,14 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import type { ProductColorId } from '../constants/productCatalog';
-
-export type ColorOption = {
-  id: ProductColorId;
-  label: string;
-  value: string;
-};
+import type { ProductColor, ProductColorId } from '../constants/productCatalog';
 
 type ColorSelectorProps = {
-  colors: readonly ColorOption[];
+  colors: readonly ProductColor[];
   selectedColorId: ProductColorId;
   onSelectColor: (colorId: ProductColorId) => void;
 };

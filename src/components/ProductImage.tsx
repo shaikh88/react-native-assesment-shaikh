@@ -1,7 +1,7 @@
 import { Modal, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { TigerShirtArtwork } from '../assets/TigerShirtArtwork';
 
-type ProductArtworkProps = {
+type ProductImageProps = {
   color: string;
   productName: string;
   width: number;
@@ -11,7 +11,7 @@ type ProductArtworkProps = {
   onClose: () => void;
 };
 
-export function ProductArtwork({
+export function ProductImage({
   color,
   productName,
   width,
@@ -19,7 +19,7 @@ export function ProductArtwork({
   expanded,
   onExpand,
   onClose,
-}: ProductArtworkProps) {
+}: ProductImageProps) {
   return (
     <>
       <View style={[styles.frame, { width, height }]}>
