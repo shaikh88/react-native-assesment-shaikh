@@ -20,6 +20,7 @@ import {
 } from '../constants/productCatalog';
 
 type ProductDetailsViewProps = {
+  accountAvatarUrl: string | null;
   availableColors: readonly ProductColor[];
   bagCount: number;
   isAddedToBag: boolean;
@@ -30,6 +31,7 @@ type ProductDetailsViewProps = {
   onCloseImage: () => void;
   onColorSelect: (colorId: ProductColorId) => void;
   onExpandImage: () => void;
+  onOpenAccount: () => void;
   onOpenCart: () => void;
   onSearchChange: (query: string) => void;
   onSelectProduct: (product: Product) => void;
@@ -44,6 +46,7 @@ type ProductDetailsViewProps = {
 };
 
 export function ProductDetailsView({
+  accountAvatarUrl,
   availableColors,
   bagCount,
   isAddedToBag,
@@ -54,6 +57,7 @@ export function ProductDetailsView({
   onCloseImage,
   onColorSelect,
   onExpandImage,
+  onOpenAccount,
   onOpenCart,
   onSearchChange,
   onSelectProduct,
@@ -86,7 +90,12 @@ export function ProductDetailsView({
               onPress={onBackToListings}
             />
           </View>
-          <StoreHeader cartCount={bagCount} onOpenCart={onOpenCart} />
+          <StoreHeader
+            accountAvatarUrl={accountAvatarUrl}
+            cartCount={bagCount}
+            onOpenAccount={onOpenAccount}
+            onOpenCart={onOpenCart}
+          />
           <CategoryNavigation
             categories={PRODUCT_CATEGORIES}
             onSelectCategory={onCategoryChange}

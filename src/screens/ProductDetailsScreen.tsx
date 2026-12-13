@@ -12,13 +12,18 @@ import { ProductDetailsView } from './ProductDetailsView';
 import type { RootStackParamList } from '../navigation/RootStackParamList';
 import { addItem } from '../store/cartSlice';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { selectCartCount, selectProducts } from '../store/selectors';
+import {
+  selectAccountProfile,
+  selectCartCount,
+  selectProducts,
+} from '../store/selectors';
 
 type ProductDetailsScreenProps = NativeStackScreenProps<RootStackParamList, 'ProductDetails'>;
 
 export function ProductDetailsScreen({ navigation, route }: ProductDetailsScreenProps) {
   const products = useAppSelector(selectProducts);
   const cartCount = useAppSelector(selectCartCount);
+  const accountAvatarUrl = useAppSelector(selectAccountProfile)?.imageUrl ?? null;
   const dispatch = useAppDispatch();
   const initialProduct = products.find((product) => product.id === route.params.productId);
   if (!initialProduct) {
@@ -85,6 +90,7 @@ export function ProductDetailsScreen({ navigation, route }: ProductDetailsScreen
 
   return (
     <ProductDetailsView
+      accountAvatarUrl={accountAvatarUrl}
       availableColors={availableColors}
       bagCount={cartCount}
       isAddedToBag={isAddedToBag}
@@ -95,6 +101,7 @@ export function ProductDetailsScreen({ navigation, route }: ProductDetailsScreen
       onCloseImage={() => setIsImageExpanded(false)}
       onColorSelect={selectColor}
       onExpandImage={() => setIsImageExpanded(true)}
+      onOpenAccount={() => navigation.navigate('MyAccount')}
       onOpenCart={() => navigation.navigate('Cart')}
       onSearchChange={setSearchQuery}
       onSelectProduct={selectProduct}

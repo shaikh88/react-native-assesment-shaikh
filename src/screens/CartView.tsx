@@ -6,17 +6,21 @@ import { CartItemRow, type CartLine } from '../components/CartItemRow';
 import { StoreHeader } from '../components/StoreHeader';
 
 type CartViewProps = {
+  accountAvatarUrl: string | null;
   cartCount: number;
   lines: readonly CartLine[];
   total: number;
+  onOpenAccount: () => void;
   onContinueShopping: () => void;
   onRemoveItem: (item: CartItem) => void;
 };
 
 export function CartView({
+  accountAvatarUrl,
   cartCount,
   lines,
   total,
+  onOpenAccount,
   onContinueShopping,
   onRemoveItem,
 }: CartViewProps) {
@@ -25,7 +29,12 @@ export function CartView({
       <StatusBar style="dark" />
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.page}>
-          <StoreHeader cartCount={cartCount} isCartActive />
+          <StoreHeader
+            accountAvatarUrl={accountAvatarUrl}
+            cartCount={cartCount}
+            isCartActive
+            onOpenAccount={onOpenAccount}
+          />
           <View style={styles.headingRow}>
             <BackButton
               accessibilityLabel="Continue shopping"
