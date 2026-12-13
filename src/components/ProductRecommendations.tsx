@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { TigerShirtArtwork } from '../assets/TigerShirtArtwork';
-import { PRODUCT_COLOR_BY_ID, type Product } from '../constants/productCatalog';
+import { ProductArtworkImage } from './ProductArtworkImage';
+import { getProductColor, type Product } from '../constants/productCatalog';
 
 type ProductRecommendationsProps = {
   products: readonly Product[];
@@ -28,7 +28,7 @@ export function ProductRecommendations({
           showsHorizontalScrollIndicator={false}
         >
           {products.map((product) => {
-            const color = PRODUCT_COLOR_BY_ID[product.colorId];
+            const color = getProductColor(product.colorId);
             const selected = selectedProductId === product.id;
             return (
               <Pressable
@@ -38,7 +38,12 @@ export function ProductRecommendations({
                 onPress={() => onSelectProduct(product)}
                 style={[styles.card, selected && styles.selectedCard]}
               >
-                <TigerShirtArtwork color={color.value} height={65} width={62} />
+                <ProductArtworkImage
+                  color={color.value}
+                  height={65}
+                  imageId={product.imageId}
+                  width={62}
+                />
               </Pressable>
             );
           })}

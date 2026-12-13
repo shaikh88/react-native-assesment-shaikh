@@ -9,11 +9,10 @@ import { ProductRecommendations } from '../components/ProductRecommendations';
 import { ProductSearch } from '../components/ProductSearch';
 import { ProductTitle } from '../components/ProductTitle';
 import { SizeSelector } from '../components/SizeSelector';
-import { StoreLogo } from '../components/StoreLogo';
-import { BackToListingsButton } from '../components/BackToListingsButton';
+import { StoreHeader } from '../components/StoreHeader';
+import { BackButton } from '../components/BackButton';
 import {
   PRODUCT_CATEGORIES,
-  PRODUCT_SIZES,
   type Product,
   type ProductColor,
   type ProductColorId,
@@ -31,6 +30,7 @@ type ProductDetailsViewProps = {
   onCloseImage: () => void;
   onColorSelect: (colorId: ProductColorId) => void;
   onExpandImage: () => void;
+  onOpenCart: () => void;
   onSearchChange: (query: string) => void;
   onSelectProduct: (product: Product) => void;
   onSizeSelect: (size: ProductSize) => void;
@@ -54,6 +54,7 @@ export function ProductDetailsView({
   onCloseImage,
   onColorSelect,
   onExpandImage,
+  onOpenCart,
   onSearchChange,
   onSelectProduct,
   onSizeSelect,
@@ -79,9 +80,13 @@ export function ProductDetailsView({
       >
         <View style={styles.page}>
           <View style={styles.backButton}>
-            <BackToListingsButton onPress={onBackToListings} />
+            <BackButton
+              accessibilityLabel="Back to product listings"
+              label="Back to products"
+              onPress={onBackToListings}
+            />
           </View>
-          <StoreLogo />
+          <StoreHeader cartCount={bagCount} onOpenCart={onOpenCart} />
           <CategoryNavigation
             categories={PRODUCT_CATEGORIES}
             onSelectCategory={onCategoryChange}
@@ -95,6 +100,7 @@ export function ProductDetailsView({
             color={selectedColor.value}
             expanded={isImageExpanded}
             height={imageHeight}
+            imageId={selectedProduct.imageId}
             onClose={onCloseImage}
             onExpand={onExpandImage}
             productName={`${selectedProduct.title} ${selectedColor.label}`}
@@ -109,7 +115,7 @@ export function ProductDetailsView({
             <SizeSelector
               onSelectSize={onSizeSelect}
               selectedSize={selectedSize}
-              sizes={PRODUCT_SIZES}
+              sizes={selectedProduct.availableSizes}
             />
             <ColorSelector
               colors={availableColors}

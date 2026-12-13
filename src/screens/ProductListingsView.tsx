@@ -1,15 +1,19 @@
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ProductListingCard } from '../components/ProductListingCard';
-import { StoreLogo } from '../components/StoreLogo';
+import { StoreHeader } from '../components/StoreHeader';
 import type { Product } from '../constants/productCatalog';
 
 type ProductListingsViewProps = {
+  cartCount: number;
+  onOpenCart: () => void;
   products: readonly Product[];
   onSelectProduct: (product: Product) => void;
 };
 
 export function ProductListingsView({
+  cartCount,
+  onOpenCart,
   products,
   onSelectProduct,
 }: ProductListingsViewProps) {
@@ -18,7 +22,7 @@ export function ProductListingsView({
       <StatusBar style="dark" />
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
-          <StoreLogo />
+          <StoreHeader cartCount={cartCount} onOpenCart={onOpenCart} />
           <Text accessibilityRole="header" style={styles.heading}>
             PRODUCTS
           </Text>

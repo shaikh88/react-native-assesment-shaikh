@@ -2,48 +2,53 @@ import { useMemo, useState } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   PRODUCT_CATEGORIES,
-  PRODUCT_COLOR_BY_ID,
-  PRODUCT_COLORS,
-  PRODUCTS,
-  PRODUCT_SIZES,
   type Product,
   type ProductColorId,
   type ProductSize,
-  getProductById,
+  getProductColor,
 } from '../constants/productCatalog';
 import { ProductDetailsView } from './ProductDetailsView';
 
 import type { RootStackParamList } from '../navigation/RootStackParamList';
+import { addItem } from '../store/cartSlice';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
+import { selectCartCount, selectProducts } from '../store/selectors';
 
 type ProductDetailsScreenProps = NativeStackScreenProps<RootStackParamList, 'ProductDetails'>;
 
 export function ProductDetailsScreen({ navigation, route }: ProductDetailsScreenProps) {
-  const initialProduct = getProductById(route.params.productId);
+  const products = useAppSelector(selectProducts);
+  const cartCount = useAppSelector(selectCartCount);
+  const dispatch = useAppDispatch();
+  const initialProduct = products.find((product) => product.id === route.params.productId);
+  if (!initialProduct) {
+    throw new Error(`Product not found: ${route.params.productId}`);
+  }
+
   const [selectedCategory, setSelectedCategory] = useState<string>(PRODUCT_CATEGORIES[0]);
   const [selectedProduct, setSelectedProduct] = useState<Product>(initialProduct);
   const [selectedColorId, setSelectedColorId] = useState<ProductColorId>(
-    initialProduct.colorId,
+    getProductColor(initialProduct.colorId).id,
   );
   const [selectedSize, setSelectedSize] = useState<ProductSize | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [bagCount, setBagCount] = useState(0);
   const [isAddedToBag, setIsAddedToBag] = useState(false);
   const [isImageExpanded, setIsImageExpanded] = useState(false);
 
-  const selectedColor = PRODUCT_COLOR_BY_ID[selectedColorId];
-  const availableColors = PRODUCT_COLORS.filter((color) => color.id !== 'red');
+  const selectedColor = getProductColor(selectedColorId);
+  const availableColors = selectedProduct.availableColors.map(getProductColor);
   const recommendations = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return PRODUCTS.filter((product) => {
+    return products.filter((product) => {
       if (product.id === selectedProduct.id) return false;
-      const colorLabel = PRODUCT_COLOR_BY_ID[product.colorId].label;
+      const colorLabel = getProductColor(product.colorId).label;
       return `${product.title} ${product.id} ${colorLabel}`.toLowerCase().includes(query);
     });
-  }, [searchQuery, selectedProduct.id]);
+  }, [products, searchQuery, selectedProduct.id]);
 
   const selectProduct = (product: Product) => {
     setSelectedProduct(product);
-    setSelectedColorId(product.colorId);
+    setSelectedColorId(getProductColor(product.colorId).id);
     setSelectedSize(null);
     setIsAddedToBag(false);
   };
@@ -60,14 +65,20 @@ export function ProductDetailsScreen({ navigation, route }: ProductDetailsScreen
 
   const addToBag = () => {
     if (!selectedSize) return;
-    setBagCount((count) => count + 1);
+    dispatch(
+      addItem({
+        productId: selectedProduct.id,
+        colorId: selectedColorId,
+        size: selectedSize,
+      }),
+    );
     setIsAddedToBag(true);
   };
 
   return (
     <ProductDetailsView
       availableColors={availableColors}
-      bagCount={bagCount}
+      bagCount={cartCount}
       isAddedToBag={isAddedToBag}
       isImageExpanded={isImageExpanded}
       onAddToBag={addToBag}
@@ -76,6 +87,7 @@ export function ProductDetailsScreen({ navigation, route }: ProductDetailsScreen
       onCloseImage={() => setIsImageExpanded(false)}
       onColorSelect={selectColor}
       onExpandImage={() => setIsImageExpanded(true)}
+      onOpenCart={() => navigation.navigate('Cart')}
       onSearchChange={setSearchQuery}
       onSelectProduct={selectProduct}
       onSizeSelect={selectSize}
