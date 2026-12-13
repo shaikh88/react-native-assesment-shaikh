@@ -26,6 +26,7 @@ export function AccountButton({
           accessible={false}
           source={{ uri: avatarUrl }}
           style={styles.avatar}
+          testID="account-avatar-image"
         />
       ) : (
         <Svg height={28} viewBox="0 0 24 24" width={28}>
